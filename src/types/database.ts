@@ -28,6 +28,69 @@ export type Database = {
   };
   public: {
     Tables: {
+      bets: {
+        Row: {
+          bet_day: string;
+          bet_type: string;
+          created_at: string;
+          edge_pp: number | null;
+          h2h_opponent_runner_id: string | null;
+          id: string;
+          implied_prob: number | null;
+          manual_entry: boolean;
+          model_prob: number | null;
+          odds: number;
+          payout_cents: number | null;
+          place_odds: number | null;
+          result: string | null;
+          review_tag: string | null;
+          selection_id: string | null;
+          settled_at: string | null;
+          stake_cents: number;
+          user_id: string;
+        };
+        Insert: {
+          bet_day: string;
+          bet_type?: string;
+          created_at?: string;
+          edge_pp?: number | null;
+          h2h_opponent_runner_id?: string | null;
+          id?: string;
+          implied_prob?: number | null;
+          manual_entry?: boolean;
+          model_prob?: number | null;
+          odds: number;
+          payout_cents?: number | null;
+          place_odds?: number | null;
+          result?: string | null;
+          review_tag?: string | null;
+          selection_id?: string | null;
+          settled_at?: string | null;
+          stake_cents: number;
+          user_id: string;
+        };
+        Update: {
+          bet_day?: string;
+          bet_type?: string;
+          created_at?: string;
+          edge_pp?: number | null;
+          h2h_opponent_runner_id?: string | null;
+          id?: string;
+          implied_prob?: number | null;
+          manual_entry?: boolean;
+          model_prob?: number | null;
+          odds?: number;
+          payout_cents?: number | null;
+          place_odds?: number | null;
+          result?: string | null;
+          review_tag?: string | null;
+          selection_id?: string | null;
+          settled_at?: string | null;
+          stake_cents?: number;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       settings: {
         Row: {
           created_at: string;
