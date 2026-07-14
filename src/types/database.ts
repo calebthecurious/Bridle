@@ -91,6 +91,48 @@ export type Database = {
         };
         Relationships: [];
       };
+      daily_ledger: {
+        Row: {
+          alloc_tier1_cents: number;
+          alloc_tier2_cents: number;
+          bet_day: string;
+          cap_breached: boolean;
+          created_at: string;
+          pnl_cents: number;
+          staked_cents: number;
+          stop_loss_hit_at: string | null;
+          units_used: number;
+          updated_at: string;
+          user_id: string;
+        };
+        Insert: {
+          alloc_tier1_cents?: number;
+          alloc_tier2_cents?: number;
+          bet_day: string;
+          cap_breached?: boolean;
+          created_at?: string;
+          pnl_cents?: number;
+          staked_cents?: number;
+          stop_loss_hit_at?: string | null;
+          units_used?: number;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          alloc_tier1_cents?: number;
+          alloc_tier2_cents?: number;
+          bet_day?: string;
+          cap_breached?: boolean;
+          created_at?: string;
+          pnl_cents?: number;
+          staked_cents?: number;
+          stop_loss_hit_at?: string | null;
+          units_used?: number;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       settings: {
         Row: {
           created_at: string;
@@ -141,7 +183,7 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
-      [_ in never]: never;
+      melbourne_today: { Args: never; Returns: string };
     };
     Enums: {
       [_ in never]: never;
