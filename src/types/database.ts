@@ -151,6 +151,250 @@ export type Database = {
         };
         Relationships: [];
       };
+      documents: {
+        Row: {
+          content_sha256: string | null;
+          created_at: string;
+          id: string;
+          source: string;
+          storage_path: string;
+          user_id: string;
+        };
+        Insert: {
+          content_sha256?: string | null;
+          created_at?: string;
+          id?: string;
+          source: string;
+          storage_path: string;
+          user_id: string;
+        };
+        Update: {
+          content_sha256?: string | null;
+          created_at?: string;
+          id?: string;
+          source?: string;
+          storage_path?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      meetings: {
+        Row: {
+          code: string;
+          created_at: string;
+          document_id: string;
+          id: string;
+          meet_date: string;
+          rail_position_m: number;
+          track_rating: string | null;
+          updated_at: string;
+          venue: string;
+          venue_type: string | null;
+        };
+        Insert: {
+          code: string;
+          created_at?: string;
+          document_id: string;
+          id?: string;
+          meet_date: string;
+          rail_position_m?: number;
+          track_rating?: string | null;
+          updated_at?: string;
+          venue: string;
+          venue_type?: string | null;
+        };
+        Update: {
+          code?: string;
+          created_at?: string;
+          document_id?: string;
+          id?: string;
+          meet_date?: string;
+          rail_position_m?: number;
+          track_rating?: string | null;
+          updated_at?: string;
+          venue?: string;
+          venue_type?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'meetings_document_id_fkey';
+            columns: ['document_id'];
+            isOneToOne: false;
+            referencedRelation: 'documents';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      races: {
+        Row: {
+          created_at: string;
+          distance_m: number | null;
+          id: string;
+          meeting_id: string;
+          name: string | null;
+          number: number;
+          scheduled_at: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          created_at?: string;
+          distance_m?: number | null;
+          id?: string;
+          meeting_id: string;
+          name?: string | null;
+          number: number;
+          scheduled_at?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          distance_m?: number | null;
+          id?: string;
+          meeting_id?: string;
+          name?: string | null;
+          number?: number;
+          scheduled_at?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'races_meeting_id_fkey';
+            columns: ['meeting_id'];
+            isOneToOne: false;
+            referencedRelation: 'meetings';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      runner_condition_stats: {
+        Row: {
+          condition: string;
+          created_at: string;
+          id: string;
+          places: number | null;
+          runner_id: string;
+          starts: number | null;
+          wins: number | null;
+        };
+        Insert: {
+          condition: string;
+          created_at?: string;
+          id?: string;
+          places?: number | null;
+          runner_id: string;
+          starts?: number | null;
+          wins?: number | null;
+        };
+        Update: {
+          condition?: string;
+          created_at?: string;
+          id?: string;
+          places?: number | null;
+          runner_id?: string;
+          starts?: number | null;
+          wins?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'runner_condition_stats_runner_id_fkey';
+            columns: ['runner_id'];
+            isOneToOne: false;
+            referencedRelation: 'runners';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      runner_form: {
+        Row: {
+          created_at: string;
+          distance_m: number | null;
+          field_size: number | null;
+          finish_position: number | null;
+          id: string;
+          margin_lengths: number | null;
+          runner_id: string;
+          start_date: string | null;
+          track: string | null;
+          track_condition: string | null;
+        };
+        Insert: {
+          created_at?: string;
+          distance_m?: number | null;
+          field_size?: number | null;
+          finish_position?: number | null;
+          id?: string;
+          margin_lengths?: number | null;
+          runner_id: string;
+          start_date?: string | null;
+          track?: string | null;
+          track_condition?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          distance_m?: number | null;
+          field_size?: number | null;
+          finish_position?: number | null;
+          id?: string;
+          margin_lengths?: number | null;
+          runner_id?: string;
+          start_date?: string | null;
+          track?: string | null;
+          track_condition?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'runner_form_runner_id_fkey';
+            columns: ['runner_id'];
+            isOneToOne: false;
+            referencedRelation: 'runners';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      runners: {
+        Row: {
+          barrier: number | null;
+          class_edge_fs: number | null;
+          created_at: string;
+          id: string;
+          name: string | null;
+          number: number;
+          race_id: string;
+          scratched: boolean;
+          updated_at: string;
+        };
+        Insert: {
+          barrier?: number | null;
+          class_edge_fs?: number | null;
+          created_at?: string;
+          id?: string;
+          name?: string | null;
+          number: number;
+          race_id: string;
+          scratched?: boolean;
+          updated_at?: string;
+        };
+        Update: {
+          barrier?: number | null;
+          class_edge_fs?: number | null;
+          created_at?: string;
+          id?: string;
+          name?: string | null;
+          number?: number;
+          race_id?: string;
+          scratched?: boolean;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'runners_race_id_fkey';
+            columns: ['race_id'];
+            isOneToOne: false;
+            referencedRelation: 'races';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       settings: {
         Row: {
           created_at: string;
