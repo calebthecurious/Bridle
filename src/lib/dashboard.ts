@@ -14,6 +14,31 @@ export type DashboardToday = {
   };
 };
 
+export type PendingBet = {
+  id: string;
+  selection_name: string | null;
+  race_ref: string | null;
+  bet_type: string;
+  odds: number;
+  stake_cents: number;
+  created_at: string;
+};
+
+export const REVIEW_TAGS = [
+  { value: 'good_process_good_outcome', label: 'Good process · good outcome' },
+  { value: 'good_process_bad_outcome', label: 'Good process · bad outcome' },
+  { value: 'bad_process_good_outcome', label: 'Bad process · good outcome' },
+  { value: 'bad_process_bad_outcome', label: 'Bad process · bad outcome' },
+] as const;
+
+export const BET_RESULTS = ['win', 'place', 'loss', 'void'] as const;
+
+/** The gate's 409 reasons, in words a person can act on. */
+export const GATE_REASON_TEXT: Record<string, string> = {
+  CAP_REACHED: 'Daily unit cap reached — no more bets today.',
+  STOP_LOSS: 'Stop-loss hit — the day is closed.',
+};
+
 /** Human reason the gate is shut, or null when cleared. */
 export function clearedReason(status: ClearedStatus): string | null {
   switch (status) {
