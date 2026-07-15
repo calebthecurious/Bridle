@@ -34,6 +34,7 @@ export type Database = {
           bet_type: string;
           created_at: string;
           edge_pp: number | null;
+          finish_position: number | null;
           h2h_opponent_runner_id: string | null;
           id: string;
           implied_prob: number | null;
@@ -56,6 +57,7 @@ export type Database = {
           bet_type?: string;
           created_at?: string;
           edge_pp?: number | null;
+          finish_position?: number | null;
           h2h_opponent_runner_id?: string | null;
           id?: string;
           implied_prob?: number | null;
@@ -78,6 +80,7 @@ export type Database = {
           bet_type?: string;
           created_at?: string;
           edge_pp?: number | null;
+          finish_position?: number | null;
           h2h_opponent_runner_id?: string | null;
           id?: string;
           implied_prob?: number | null;
@@ -105,6 +108,9 @@ export type Database = {
           cap_breached: boolean;
           created_at: string;
           pnl_cents: number;
+          repay_cents: number;
+          save_cents: number;
+          spend_cents: number;
           staked_cents: number;
           stop_loss_hit_at: string | null;
           units_used: number;
@@ -118,6 +124,9 @@ export type Database = {
           cap_breached?: boolean;
           created_at?: string;
           pnl_cents?: number;
+          repay_cents?: number;
+          save_cents?: number;
+          spend_cents?: number;
           staked_cents?: number;
           stop_loss_hit_at?: string | null;
           units_used?: number;
@@ -131,6 +140,9 @@ export type Database = {
           cap_breached?: boolean;
           created_at?: string;
           pnl_cents?: number;
+          repay_cents?: number;
+          save_cents?: number;
+          spend_cents?: number;
           staked_cents?: number;
           stop_loss_hit_at?: string | null;
           units_used?: number;
@@ -202,6 +214,7 @@ export type Database = {
           bet_type: string;
           created_at: string;
           edge_pp: number | null;
+          finish_position: number | null;
           h2h_opponent_runner_id: string | null;
           id: string;
           implied_prob: number | null;
@@ -222,6 +235,36 @@ export type Database = {
         SetofOptions: {
           from: '*';
           to: 'bets';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      settle_bet: {
+        Args: {
+          p_bet_id: string;
+          p_finish_position?: number;
+          p_result: string;
+          p_review_tag: string;
+        };
+        Returns: {
+          alloc_tier1_cents: number;
+          alloc_tier2_cents: number;
+          bet_day: string;
+          cap_breached: boolean;
+          created_at: string;
+          pnl_cents: number;
+          repay_cents: number;
+          save_cents: number;
+          spend_cents: number;
+          staked_cents: number;
+          stop_loss_hit_at: string | null;
+          units_used: number;
+          updated_at: string;
+          user_id: string;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'daily_ledger';
           isOneToOne: true;
           isSetofReturn: false;
         };
