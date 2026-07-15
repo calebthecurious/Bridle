@@ -42,9 +42,11 @@ export type Database = {
           odds: number;
           payout_cents: number | null;
           place_odds: number | null;
+          race_ref: string | null;
           result: string | null;
           review_tag: string | null;
           selection_id: string | null;
+          selection_name: string | null;
           settled_at: string | null;
           stake_cents: number;
           user_id: string;
@@ -62,9 +64,11 @@ export type Database = {
           odds: number;
           payout_cents?: number | null;
           place_odds?: number | null;
+          race_ref?: string | null;
           result?: string | null;
           review_tag?: string | null;
           selection_id?: string | null;
+          selection_name?: string | null;
           settled_at?: string | null;
           stake_cents: number;
           user_id: string;
@@ -82,9 +86,11 @@ export type Database = {
           odds?: number;
           payout_cents?: number | null;
           place_odds?: number | null;
+          race_ref?: string | null;
           result?: string | null;
           review_tag?: string | null;
           selection_id?: string | null;
+          selection_name?: string | null;
           settled_at?: string | null;
           stake_cents?: number;
           user_id?: string;
@@ -184,6 +190,42 @@ export type Database = {
     };
     Functions: {
       melbourne_today: { Args: never; Returns: string };
+      place_bet: {
+        Args: {
+          p_est_prob: number;
+          p_odds: number;
+          p_race_ref: string;
+          p_selection: string;
+        };
+        Returns: {
+          bet_day: string;
+          bet_type: string;
+          created_at: string;
+          edge_pp: number | null;
+          h2h_opponent_runner_id: string | null;
+          id: string;
+          implied_prob: number | null;
+          manual_entry: boolean;
+          model_prob: number | null;
+          odds: number;
+          payout_cents: number | null;
+          place_odds: number | null;
+          race_ref: string | null;
+          result: string | null;
+          review_tag: string | null;
+          selection_id: string | null;
+          selection_name: string | null;
+          settled_at: string | null;
+          stake_cents: number;
+          user_id: string;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'bets';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
     };
     Enums: {
       [_ in never]: never;
