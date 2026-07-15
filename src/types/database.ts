@@ -201,6 +201,7 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      dashboard_today: { Args: never; Returns: Json };
       melbourne_today: { Args: never; Returns: string };
       place_bet: {
         Args: {
